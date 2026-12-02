@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check documented local references and package scripts
-        uses: RockENZO/readme-reality@d8f1d521c1f13c9916ae455222271e1b701b6f71 # v0.3.0
+        uses: RockENZO/readme-reality@0fb58a9deba149e870f95014a6968706f9ad6406 # v0.3.1
         with:
           root: .
           readme: README.md
