@@ -44,13 +44,19 @@ export class Input {
     this.lsHeld = 0;
     this.trigAxis = {};   // per-pad: axis index found to carry each trigger
     addEventListener('keydown', (e) => {
+      // Cmd/Ctrl combinations are browser shortcuts (save, reload, copy), not driving input.
+      if (e.metaKey || e.ctrlKey) return;
       if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) e.preventDefault();
       if (e.repeat) return;
       this.keys.add(e.code);
       this.tapped.add(e.code);
       this.setDevice('kbd');
     });
-    addEventListener('keyup', (e) => this.keys.delete(e.code));
+    addEventListener('keyup', (e) => {
+      // macOS sends no keyup for a key released while Cmd is down, so the car would keep driving.
+      if (e.key === 'Meta') this.keys.clear();
+      else this.keys.delete(e.code);
+    });
     addEventListener('blur', () => this.keys.clear());
     addEventListener('gamepadconnected', (e) => { this.padName = e.gamepad.id; this.setDevice('pad'); });
     addEventListener('gamepaddisconnected', () => { this.padName = null; this.setDevice('kbd'); });

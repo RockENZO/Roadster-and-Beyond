@@ -37,6 +37,7 @@ Each image puts the in-game render (left) beside a frame from the closer-look vi
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # static site in dist/
+npm test         # keyboard input rules, in Node
 ```
 
 Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`. Add `?event` to the URL to start straight into Event mode, or `?spa=day` / `?spa=night` for the track day.
@@ -47,7 +48,7 @@ Pushes and pull requests run a read-only check of local README links, images and
 supported commands against the source snapshot. It checks that documented
 `npm run` scripts are declared in `package.json`, without executing those scripts
 or installing game dependencies. The Action is pinned to the reviewed Readme
-Reality v0.1.1 commit. Read its summary for skipped coverage: a passing static
+Reality v0.3.2 commit. Read its summary for skipped coverage: a passing static
 check does not validate game physics, browser interactions or external links.
 
 ## What is in it
@@ -105,6 +106,8 @@ Event mode closes with a 0-60 run on the drag strip (the event's timed run was 0
 | Flight assist (auto-level) on/off | `G` | `RS` click |
 | Hide help / mute | `H` / `M` | `LS` click |
 | Controller vibration on/off (remembered) | `N` | Hold `LS` click |
+
+Combinations with `Cmd` or `Ctrl` stay browser shortcuts and never drive the car. Letting go of `Cmd` releases every held key.
 
 Controller details: radial stick deadzones with a rescaled live zone, response curves on steering and flight inputs, trigger deadzones, speed-sensitive steering, and continuous rumble from thrust, suction and tyre slip. Pads that support trigger rumble get brake load on the left trigger and traction limit on the right. The menu works fully from the controller.
 
